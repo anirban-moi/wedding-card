@@ -193,11 +193,11 @@ export default function ScrollCurtainHero({
             </p>
 
             <h1 className="font-heading text-5xl sm:text-7xl md:text-[5.25rem] font-semibold text-[#4A2026] leading-[1.06] mt-2 drop-shadow-[0_2px_10px_rgba(250,246,240,0.85)]">
-              {t(config.couple.groom.firstName, lang)}
+              {t(config.couple.bride.firstName, lang)}
               <span className="font-accent text-4xl sm:text-6xl text-[#B98E36] mx-3 font-normal">
                 &amp;
               </span>
-              {t(config.couple.bride.firstName, lang)}
+              {t(config.couple.groom.firstName, lang)}
             </h1>
 
             <p className="font-body text-xs sm:text-sm tracking-[0.22em] uppercase text-[#6E494D] mt-2">

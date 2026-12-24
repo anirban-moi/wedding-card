@@ -2,25 +2,25 @@
 
 A modern, royal **Ivory / Cream & Antique Gold** Hindu wedding invitation website built with **React, Vite, Tailwind CSS, and Framer Motion**—featuring full **English & Bengali (`বাংলা`)** bilingual support, scroll-driven storytelling, and tactile interactive reveals. No login, account, or backend is required to share or view it.
 
-Currently customized for **Tufan De (`তুফান দে`) & Sukanya Maji (`সুকন্যা মাঝি`)** · **Monday, 1 March 2027** (`১৭ই ফাল্গুন, ১৪৩৩ বঙ্গাব্দ`) · **Deshbandhu Bhaban, Durgapur**.
+Currently customized for **Sukanya Maji (`সুকন্যা মাঝি`) & Tufan De (`তুফান দে`)** · **Monday, 1 March 2027** (`১৭ই ফাল্গুন, ১৪৩৩ বঙ্গাব্দ`) · **Deshbandhu Bhaban, Durgapur**.
 
 ---
 
 ## Highlights & Interactive Flow
 
 1. **Tap/Click-to-Flip Card (`OpeningGate.jsx`)** — Ornate ivory-and-gold invitation cover that flips smoothly in 3D to reveal the inner envelope flap.
-2. **Wax-Seal Unlock (`OpeningGate.jsx`)** — Tapping the embossed **`T & S` / `তু ও সু`** crimson-and-gold wax seal breaks it with a golden sparkle burst and reveals the closed royal silk curtains.
+2. **Wax-Seal Unlock (`OpeningGate.jsx`)** — Tapping the embossed **`S & T` / `সু ও তু`** crimson-and-gold wax seal breaks it with a golden sparkle burst and reveals the closed royal silk curtains.
 3. **Scroll-Driven Silk Curtains + Animated Lord Ganesha Mandala (`ScrollCurtainHero.jsx`, `AnimatedGaneshaReveal.jsx`)** — Scrolling down parts the pleated silk curtains in real time (scrolling up closes them again). Mid-scroll, a transparent **self-drawing antique-bronze-gold Lord Ganesha sacred mandala** appears with counter-rotating lotus halo rings before crossfading into the sunlit palace Hero.
 4. **Family Invitation & Blessings** — Sacred Sanskrit/Bengali verse, warm invitation message, and both couple names with their parents' names underneath.
 5. **Bride & Groom Introductions** — Balanced arched portrait cards with city (`Bankura` / `Durgapur`), parents, and brief bios.
 6. **Our Love Story** — Alternating scroll-triggered timeline with gold thread and heart medallions.
 7. **Gold-Foil Scratch Card → Unlocks Live Countdown (`ScratchDateReveal.jsx`)** — An interactive HTML5 canvas scratch foil keeps the wedding date badge and live ticking countdown (`Days / Hours / Minutes / Seconds`) **locked** until scratched (includes a one-tap accessibility fallback, reset foil option, **Google Calendar** link, and **`.ics` download**).
 8. **Photo Gallery with Full-Screen Lightbox (`GallerySection.jsx`)** — Hanging Polaroid-style photo cards with `object-top` framing and a keyboard-navigable lightbox modal (`Escape`, `ArrowLeft`, `ArrowRight`).
-9. **Interactive Folded Royal Scroll Event Cards (`EventsSection.jsx`)** — All 5 ceremonies arranged in strict ascending chronological order in a **3 + 2 desktop layout** (stacked cleanly on mobile):
+9. **Interactive Folded Royal Scroll Event Cards (`EventsSection.jsx`)** — All 4 ceremonies arranged in strict ascending chronological order in a **3 + 1 desktop layout** (stacked cleanly on mobile):
    - **Row 1:** `01 Mehendi` · `02 Sangeet` · `03 Haldi` *(highlighted in warm marigold with explicit Yellow, Marigold & White dress code)*
-   - **Row 2:** `04 Wedding` (`Subho Bibaho`) · `05 Reception` (`Bou Bhaat`)
+   - **Row 2:** `04 Wedding` (`Subho Bibaho`) — centered cleanly beneath `02 Sangeet`
    - All scrolls start **folded with dates hidden**; clicking smoothly unrolls the parchment with explicit date, time, venue, dress code, Google Maps link, Google Calendar link, and `.ics` download.
-   - **Smart collision-free layout:** On desktop, opening `01` pushes only `04` down; opening `02` pushes both `04` & `05`; opening `03` pushes only `05`—with **zero overlap** (measured dynamically via `ResizeObserver`).
+   - **Smart collision-free layout:** On desktop, opening `02 Sangeet` smoothly slides `04 Wedding` down (while opening `01 Mehendi` or `03 Haldi` leaves it undisturbed with zero overlap), measured dynamically via `ResizeObserver`.
 10. **Venue & Tappable Map Card (`VenueSection.jsx`)** — Split 2-column heirloom card featuring **Deshbandhu Bhaban**. Tapping anywhere on the image or button opens Google Maps directly.
 11. **Full Bilingual Switcher (`LanguageToggle.jsx`)** — Instant **EN | বাংলা** toggle floating at the top-right throughout the entire experience, including localized Bengali numerals (`০১`–`০৫`, countdown digits, and gallery counters).
 
@@ -50,9 +50,9 @@ Edit any `{ en: '...', bn: '...' }` entry, save the file, and **both English and
 | `public/images/hero-arch.jpg` | Hero sunlit marble palace arch backdrop |
 | `public/images/venue-deshbandhu.jpg` | Venue card (tappable Google Maps preview) |
 | `public/images/biye/tom1.jpeg` | Groom portrait (`#couple`) |
-| `public/images/biye/suku8.jpg` | Bride portrait (`#couple`) |
-| `public/images/biye/both1.jpeg` | Gallery photo 1 (*Tufan & Sukanya*) |
-| `public/images/biye/suku9.jpg` | Gallery photo 2 (*Haldi Vibes*) |
+| `public/images/biye/suku3.jpeg` | Bride portrait (`#couple`) |
+| `public/images/biye/both1.jpeg` | Gallery photo 1 (*Sukanya & Tufan*) |
+| `public/images/biye/suku1.jpeg` | Gallery photo 2 (*Haldi Vibes*) |
 | `public/images/biye/tom2.jpeg` | Gallery photo 3 (*The Groom*) |
 | `public/images/biye/suku2.jpeg` | Gallery photo 4 (*Mehendi Vibes*) |
 

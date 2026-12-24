@@ -117,7 +117,7 @@ function RoyalScrollCard({
   }, [isOpen, event.id, onMeasureOpenHeight, lang]);
 
   const calendarData = {
-    title: `${t(event.title, lang)} — ${t(config.couple.groom.firstName, lang)} & ${t(config.couple.bride.firstName, lang)}`,
+    title: `${t(event.title, lang)} — ${t(config.couple.bride.firstName, lang)} & ${t(config.couple.groom.firstName, lang)}`,
     description: `${t(event.description, lang)}\n${t(config.ui.events.dressCodeLabel, lang)}: ${t(event.dressCode, lang)}`,
     location: t(event.venue, lang),
     isoStart: event.isoStart,
@@ -414,25 +414,31 @@ export default function EventsSection({ config, lang }) {
   };
 
   /**
-   * EXACT per-card push logic requested:
-   * - card1 open -> card4 moves down (clears card1)
-   * - card2 open -> BOTH card4 & card5 move down (clears card2)
-   * - card3 open -> card5 moves down (clears card3)
-   * - card1 & card2 open -> BOTH move down
+   * Smart per-card push logic:
+   * - If 2 cards in Row 2 (5 total): card1->card4, card2->both, card3->card5.
+   * - If 1 centered card in Row 2 (4 total, no Reception): card4 sits under card2,
+   *   so ONLY opening card2 pushes it down (card1 & card3 leave it undisturbed!).
    */
-  const shiftCard4 = Math.max(
-    isCard1Open ? getDelta(card1) : 0,
-    isCard2Open ? getDelta(card2) : 0
-  );
+  const isSingleRow2 = secondRow.length === 1;
+  const shiftCard4 = isSingleRow2
+    ? isCard2Open
+      ? getDelta(card2)
+      : 0
+    : Math.max(
+        isCard1Open ? getDelta(card1) : 0,
+        isCard2Open ? getDelta(card2) : 0
+      );
   const shiftCard5 = Math.max(
     isCard2Open ? getDelta(card2) : 0,
     isCard3Open ? getDelta(card3) : 0
   );
 
-  // Smooth bottom clearance so Row 2 never overlaps the Venue section below
+  // Smooth bottom clearance keeps Venue below from ever colliding on desktop
   const bottomSpacerDesktop = Math.max(
+    isSingleRow2 ? (isCard1Open ? Math.max(0, getDelta(card1) - FOLDED_SLOT_H - 48) : 0) : 0,
+    isSingleRow2 ? (isCard3Open ? Math.max(0, getDelta(card3) - FOLDED_SLOT_H - 48) : 0) : 0,
     shiftCard4 + (isCard4Open ? getDelta(card4) : 0),
-    shiftCard5 + (isCard5Open ? getDelta(card5) : 0)
+    card5 ? shiftCard5 + (isCard5Open ? getDelta(card5) : 0) : 0
   );
 
   return (
@@ -453,7 +459,7 @@ export default function EventsSection({ config, lang }) {
           subtitle={t(config.ui.events.subtitle, lang)}
         />
 
-        {/* Row 1: 3 scrolls (01 Haldi, 02 Mehendi, 03 Sangeet) */}
+        {/* Row 1: 3 scrolls (01 Mehendi, 02 Sangeet, 03 Haldi) */}
         <div className="relative z-20 mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
           {firstRow.map((event, index) => (
             <RoyalScrollCard
@@ -470,7 +476,7 @@ export default function EventsSection({ config, lang }) {
           ))}
         </div>
 
-        {/* Row 2: 2 centered scrolls (04 Wedding, 05 Reception) — slide down individually! */}
+        {/* Row 2: Centered scroll(s) (04 Wedding) — shifts smoothly when upper center card opens */}
         {secondRow.length > 0 && (
           <div className="relative z-10 mt-10 md:mt-12 flex flex-col md:flex-row justify-center items-start gap-8">
             {card4 && (

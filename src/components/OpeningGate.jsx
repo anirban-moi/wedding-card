@@ -160,11 +160,11 @@ export default function OpeningGate({ config, lang, onLangChange, onSealUnlocked
                   {t(config.ui.opening.frontLine, lang)}
                 </p>
                 <h1 className="font-heading text-4xl sm:text-5xl font-semibold text-[#4A2026] leading-[1.12] tracking-tight">
-                  {t(config.couple.groom.firstName, lang)}
+                  {t(config.couple.bride.firstName, lang)}
                   <span className="block font-accent text-3xl sm:text-4xl text-[#B98E36] my-1 font-normal">
                     &amp;
                   </span>
-                  {t(config.couple.bride.firstName, lang)}
+                  {t(config.couple.groom.firstName, lang)}
                 </h1>
                 <GoldDivider className="my-5" showLotus />
                 <p className="font-body text-xs sm:text-sm tracking-[0.16em] uppercase text-[#6E494D]">

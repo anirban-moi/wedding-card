@@ -64,6 +64,11 @@
     letter-spacing: 0;
   }
 
+  /* Prevent English letter-spacing utilities from clipping or distorting Bengali glyphs & numerals */
+  [data-lang="bn"] * {
+    letter-spacing: 0 !important;
+  }
+
   [data-lang="en"] .font-accent {
     font-family: var(--font-script);
   }

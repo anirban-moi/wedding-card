@@ -16,11 +16,19 @@ export const weddingConfig = {
   /** Default language when a guest first opens the card: 'en' or 'bn' */
   defaultLanguage: 'en',
 
+  /** Background music — plays automatically on first interaction; toggleable anytime */
+  music: {
+    enabled: true,
+    src: '/music/Onuragini - Rupak Tiary.mp3',
+    title: { en: 'Onuragini', bn: 'অনুরাগিণী' },
+    volume: 0.45,
+  },
+
   /** Couple core details — powers the flip card, wax seal, hero, footer & title */
   couple: {
     monogram: {
-      en: 'T & S',
-      bn: 'তু ও সু',
+      en: 'S & T',
+      bn: 'সু ও তু',
     },
     groom: {
       firstName: { en: 'Tufan', bn: 'তুফান' },
@@ -28,6 +36,8 @@ export const weddingConfig = {
       fullName: { en: 'Tufan De', bn: 'তুফান দে' },
       role: { en: 'The Groom', bn: 'বর' },
       photo: '/images/biye/tom1.jpeg',
+      photoScale: 1.5,
+      photoOrigin: '46% 18%',
       relationLabel: { en: 'Son of', bn: 'পুত্র' },
       parents: {
         en: 'Mr. Tapas De & Mrs. Anjana De',
@@ -48,7 +58,9 @@ export const weddingConfig = {
       lastName: { en: 'Maji', bn: 'মাঝি' },
       fullName: { en: 'Sukanya Maji', bn: 'সুকন্যা মাঝি' },
       role: { en: 'The Bride', bn: 'কনে' },
-      photo: '/images/biye/suku8.jpg',
+      photo: '/images/biye/suku3.jpeg',
+      photoScale: 1.42,
+      photoOrigin: '52% 18%',
       relationLabel: { en: 'Daughter of', bn: 'কন্যা' },
       parents: {
         en: 'Mr. Nitya Gopal Maji & Mrs. Chandana Maji',
@@ -136,7 +148,7 @@ export const weddingConfig = {
       en: 'An Auspicious Date Awaits Inside',
       bn: 'শুভ দিনটি উন্মোচনের অপেক্ষায়',
     },
-    hashtag: '#TufanWedsSukanya',
+    hashtag: '#SukanyaWedsTufan',
   },
 
   /** Family invitation & sacred blessings section */
@@ -152,8 +164,8 @@ export const weddingConfig = {
       bn: 'পরম করুণাময়ের আশীর্বাদে এই পবিত্র বন্ধন চিরন্তন আনন্দ, শান্তি ও সমৃদ্ধিতে ভরে উঠুক।',
     },
     hostLine: {
-      en: 'Together with their loving families, the De & Maji households warmly request the pleasure of your gracious presence.',
-      bn: 'উভয় পরিবারের স্নেহ ও আশীর্বাদ নিয়ে দে ও মাঝি পরিবার আপনাদের সপরিবার উপস্থিতি একান্তভাবে কামনা করছে।',
+      en: 'Together with their loving families, the Maji & De households warmly request the pleasure of your gracious presence.',
+      bn: 'উভয় পরিবারের স্নেহ ও আশীর্বাদ নিয়ে মাঝি ও দে পরিবার আপনাদের সপরিবার উপস্থিতি একান্তভাবে কামনা করছে।',
     },
   },
 
@@ -163,35 +175,35 @@ export const weddingConfig = {
     sectionTitle: { en: 'Our Love Story', bn: 'আমাদের ভালোবাসার গল্প' },
     milestones: [
       {
-        year: { en: '2021', bn: '২০২১' },
-        title: { en: 'First Glance at College Street', bn: 'কলেজ স্ট্রিটে প্রথম দেখা' },
+        year: { en: '13 Oct 2022', bn: '১৩ অক্টোবর ২০২২' },
+        title: { en: 'First Meet', bn: 'প্রথম দেখা' },
         description: {
-          en: 'A rainy October afternoon inside an old Kolkata bookshop turned a shared reach for the last copy of Tagore into three hours of coffee and laughter.',
-          bn: 'এক বর্ষণমুখর শরতের বিকেলে পুরনো বইয়ের দোকানে রবীন্দ্রনাথের শেষ বইটি খুঁজতে গিয়ে শুরু হয়েছিল আমাদের প্রথম কথোপকথন আর তিন ঘণ্টার আড্ডা।',
+          en: 'Medinipur Gope College — where our story quietly began.',
+          bn: 'মেদিনীপুর গোপ কলেজ — যেখান থেকে আমাদের পথচলার শুরু।',
         },
       },
       {
-        year: { en: '2023', bn: '২০২৩' },
-        title: { en: 'Evening Strolls & Shared Dreams', bn: 'সন্ধ্যার হাঁটা ও একসাথে স্বপ্ন দেখা' },
+        year: { en: '2023 – 2025', bn: '২০২৩ – ২০২৫' },
+        title: { en: 'Bankura Christian College', bn: 'বাঁকুড়া খ্রিস্টান কলেজ' },
         description: {
-          en: 'From quiet tram rides and Hooghly sunsets to discovering a shared love for heritage music, every season felt effortlessly brighter together.',
-          bn: 'শান্ত ট্রাম ভ্রমণ, গঙ্গার ধারের সূর্যাস্ত আর পুরনো গানের সুরে একে অপরকে আরও গভীরভাবে চিনে নেওয়া।',
+          en: 'Zoology Department — shared classrooms, laughter, and growing together through unforgettable years.',
+          bn: 'প্রাণীবিদ্যা বিভাগ — একসাথে ক্লাস, হাসি-আড্ডা আর অবিস্মরণীয় স্মৃতিতে ভরা দিনগুলো।',
         },
       },
       {
-        year: { en: '2025', bn: '২০২৫' },
-        title: { en: 'The Question Under Marble Arches', bn: 'শ্বেতপাথরের খিলানে চিরসাথীর অঙ্গীকার' },
+        year: { en: '13 Dec 2026', bn: '১৩ ডিসেম্বর ২০২৬' },
+        title: { en: 'Paka Kotha', bn: 'পাকা কথা' },
         description: {
-          en: 'Beneath glowing brass lanterns on a winter evening, surrounded by marigold petals and quiet applause, Tufan asked—and Sukanya smiled yes.',
-          bn: 'এক শীতের সন্ধ্যায় প্রদীপের আলো ও গাঁদা ফুলের সুবাসের মাঝে তুফান প্রস্তাব দিল, আর সুকন্যার মিষ্টি হাসিতে শুরু হলো নতুন অধ্যায়।',
+          en: 'With the warm blessings of both families, our union became officially promised.',
+          bn: 'উভয় পরিবারের আশীর্বাদ ও ভালোবাসায় শুভ পাকা কথা সম্পন্ন।',
         },
       },
       {
-        year: { en: '2027', bn: '২০২৭' },
-        title: { en: 'Beginning Our Forever', bn: 'চিরকালের পথে যাত্রা' },
+        year: { en: '01 Mar 2027', bn: '০১ মার্চ ২০২৭' },
+        title: { en: 'Marriage Day', bn: 'শুভ বিবাহ' },
         description: {
-          en: 'With sacred mantras, conch shells, and the blessings of everyone we hold dear, we step into our forever together.',
-          bn: 'শঙ্খধ্বনি, উলুধ্বনি ও পবিত্র মন্ত্রোচ্চারণের মাধ্যমে প্রিয়জনদের আশীর্বাদে শুরু হচ্ছে আমাদের নতুন জীবন।',
+          en: 'Stepping into our forever together at Deshbandhu Bhaban, Durgapur.',
+          bn: 'দেশবন্ধু ভবন, দুর্গাপুরে শুরু হচ্ছে আমাদের চিরকালের নতুন জীবন।',
         },
       },
     ],
@@ -208,13 +220,13 @@ export const weddingConfig = {
           en: 'Together beneath carved heritage arches',
           bn: 'ঐতিহ্যবাহী খিলানের নিচে একসাথে',
         },
-        tag: { en: 'Tufan & Sukanya', bn: 'তুফান ও সুকন্যা' },
+        tag: { en: 'Sukanya & Tufan', bn: 'সুকন্যা ও তুফান' },
       },
       {
-        src: '/images/biye/suku9.jpg',
+        src: '/images/biye/suku1.jpeg',
         caption: {
-          en: 'Radiant in marigold yellow for Gaye Holud',
-          bn: 'গায়ে হলুদের সাজে উজ্জ্বল সুকন্যা',
+          en: 'Golden afternoon glow in yellow & emerald silk',
+          bn: 'হলুদ ও সবুজ শাড়িতে রোদঝলমল বিকেলে সুকন্যা',
         },
         tag: { en: 'Haldi Vibes', bn: 'গায়ে হলুদ' },
       },
@@ -366,34 +378,6 @@ export const weddingConfig = {
         bn: 'শুভ দৃষ্টি, মালাবদল, সাতপাক এবং সিঁদুরদানের পবিত্র বৈদিক অনুষ্ঠান।',
       },
     },
-    {
-      id: 'reception',
-      icon: 'Crown',
-      isHaldi: false,
-      title: { en: 'Reception', bn: 'রিসেপশন' },
-      subtitle: { en: 'Bou Bhaat · Grand Royal Feast', bn: 'বৌভাত ও রাজকীয় প্রীতিভোজ' },
-      date: {
-        en: 'Date to be announced',
-        bn: 'তারিখ শীঘ্রই জানানো হবে',
-      },
-      time: { en: 'Evening · Time to be announced', bn: 'সন্ধ্যা · সময় শীঘ্রই জানানো হবে' },
-      isoStart: '2027-03-03T19:00:00+05:30',
-      isoEnd: '2027-03-03T23:00:00+05:30',
-      venue: {
-        en: 'Deshbandhu Bhaban, B-Zone, Durgapur',
-        bn: 'দেশবন্ধু ভবন, বি-জোন, দুর্গাপুর',
-      },
-      mapUrl:
-        'https://www.google.com/maps/search/?api=1&query=H889%2BF8X+Deshbandhu+Bhavan+Sarath+Chandra+Ave+B-Zone+Durgapur+West+Bengal+713205',
-      dressCode: {
-        en: 'Regal Ivory, Gold or Maroon Formal',
-        bn: 'আইভরি, সোনালি বা মেরুন রাজকীয় পোশাক',
-      },
-      description: {
-        en: 'Welcoming Sukanya with warm blessings, celebration, and a grand royal Bengali feast.',
-        bn: 'সুকন্যাকে বরণ করে নেওয়া এবং আশীর্বাদ ও রাজকীয় বাঙালি প্রীতিভোজের আয়োজন।',
-      },
-    },
   ],
 
   /** All UI labels in English & Bengali */
@@ -503,6 +487,10 @@ export const weddingConfig = {
       },
       backToTop: { en: 'Back to Top', bn: 'উপরে ফিরে যান' },
       withLove: { en: 'With love from both families', bn: 'উভয় পরিবারের সশ্রদ্ধ ভালোবাসাসহ' },
+    },
+    music: {
+      play: { en: 'Play Music', bn: 'গান চালু করুন' },
+      pause: { en: 'Pause Music', bn: 'গান বন্ধ করুন' },
     },
   },
 };

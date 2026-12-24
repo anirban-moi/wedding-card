@@ -7,6 +7,7 @@ import OpeningGate from './components/OpeningGate';
 import ScrollCurtainHero from './components/ScrollCurtainHero';
 import PetalField from './components/PetalField';
 import LanguageToggle from './components/LanguageToggle';
+import MusicToggle from './components/MusicToggle';
 import ScratchDateReveal from './components/ScratchDateReveal';
 import GallerySection from './components/GallerySection';
 import EventsSection from './components/EventsSection';
@@ -30,8 +31,8 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang);
     document.body.setAttribute('data-lang', lang);
-    const title = `${t(weddingConfig.couple.groom.firstName, lang)} & ${t(
-      weddingConfig.couple.bride.firstName,
+    const title = `${t(weddingConfig.couple.bride.firstName, lang)} & ${t(
+      weddingConfig.couple.groom.firstName,
       lang
     )} — ${t(weddingConfig.hero.subtitle, lang)}`;
     document.title = title;
@@ -68,6 +69,9 @@ export default function App() {
 
       {/* Ambient falling rose & marigold petals */}
       <PetalField count={14} />
+
+      {/* Fixed bottom-right background music Play/Pause button */}
+      <MusicToggle config={weddingConfig} lang={lang} />
 
       {/* Floating EN | বাংলা toggle once inside the main invitation */}
       {!gateOpen && (
@@ -144,30 +148,30 @@ export default function App() {
               {t(weddingConfig.blessings.hostLine, lang)}
             </p>
 
-            {/* Bride & Groom names (with parents' names neatly underneath) */}
+            {/* Bride & Groom first names only (with parents' full names underneath) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8 pt-6 border-t border-[#B98E36]/25">
-              <div>
-                <p className="font-body text-[11px] uppercase tracking-[0.2em] text-[#8B6720] mb-1">
-                  {t(weddingConfig.couple.groom.role, lang)}
-                </p>
-                <p className="font-heading text-2xl sm:text-[1.65rem] font-semibold text-[#4A2026]">
-                  {t(weddingConfig.couple.groom.fullName, lang)}
-                </p>
-                <p className="font-body text-xs sm:text-sm text-[#6E494D] mt-1">
-                  {t(weddingConfig.couple.groom.relationLabel, lang)}:{' '}
-                  {t(weddingConfig.couple.groom.parents, lang)}
-                </p>
-              </div>
               <div>
                 <p className="font-body text-[11px] uppercase tracking-[0.2em] text-[#8B6720] mb-1">
                   {t(weddingConfig.couple.bride.role, lang)}
                 </p>
                 <p className="font-heading text-2xl sm:text-[1.65rem] font-semibold text-[#4A2026]">
-                  {t(weddingConfig.couple.bride.fullName, lang)}
+                  {t(weddingConfig.couple.bride.firstName, lang)}
                 </p>
                 <p className="font-body text-xs sm:text-sm text-[#6E494D] mt-1">
                   {t(weddingConfig.couple.bride.relationLabel, lang)}:{' '}
                   {t(weddingConfig.couple.bride.parents, lang)}
+                </p>
+              </div>
+              <div>
+                <p className="font-body text-[11px] uppercase tracking-[0.2em] text-[#8B6720] mb-1">
+                  {t(weddingConfig.couple.groom.role, lang)}
+                </p>
+                <p className="font-heading text-2xl sm:text-[1.65rem] font-semibold text-[#4A2026]">
+                  {t(weddingConfig.couple.groom.firstName, lang)}
+                </p>
+                <p className="font-body text-xs sm:text-sm text-[#6E494D] mt-1">
+                  {t(weddingConfig.couple.groom.relationLabel, lang)}:{' '}
+                  {t(weddingConfig.couple.groom.parents, lang)}
                 </p>
               </div>
             </div>
@@ -183,7 +187,7 @@ export default function App() {
             />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 mt-12 sm:mt-14">
-              {[weddingConfig.couple.groom, weddingConfig.couple.bride].map((person, idx) => (
+              {[weddingConfig.couple.bride, weddingConfig.couple.groom].map((person, idx) => (
                 <motion.div
                   key={person.role.en}
                   initial={{ opacity: 0, x: idx === 0 ? -36 : 36 }}
@@ -198,11 +202,22 @@ export default function App() {
                   {/* Arched portrait frame */}
                   <div className="relative w-52 h-64 sm:w-60 sm:h-72 mx-auto arch-top p-2 border border-[#B98E36]/60 bg-[#FAF6F0] shadow-md">
                     <div className="w-full h-full arch-top overflow-hidden bg-[#EFE5D5]">
-                      <img
-                        src={person.photo}
-                        alt={t(person.fullName, lang)}
-                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      />
+                      <div
+                        style={{
+                          transform: `scale(${person.photoScale || 1})`,
+                          transformOrigin: person.photoOrigin || '50% 20%',
+                        }}
+                        className="w-full h-full"
+                      >
+                        <img
+                          src={person.photo}
+                          alt={t(person.fullName, lang)}
+                          style={{
+                            transformOrigin: person.photoOrigin || '50% 20%',
+                          }}
+                          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+                        />
+                      </div>
                     </div>
                   </div>
 
@@ -272,7 +287,13 @@ export default function App() {
                         }`}
                       >
                         <div className="rounded-[20px] border border-[#B98E36]/40 bg-[#FCF9F3] p-5 sm:p-6 shadow-[0_12px_32px_rgba(74,32,38,0.07)] hover:shadow-[0_16px_38px_rgba(185,142,54,0.14)] transition-shadow">
-                          <span className="inline-block font-body text-xs font-semibold tracking-[0.2em] text-[#8B6720] uppercase mb-1">
+                          <span
+                            className={`inline-block rounded-full bg-[#F4EAD6] border border-[#B98E36]/35 px-3 py-0.5 font-semibold text-[#6F4D12] mb-2 ${
+                              lang === 'bn'
+                                ? 'font-[Noto_Serif_Bengali,serif] text-sm tracking-normal'
+                                : 'font-body text-xs tracking-[0.14em] uppercase'
+                            }`}
+                          >
                             {t(item.year, lang)}
                           </span>
                           <h3 className="font-heading text-2xl font-semibold text-[#4A2026]">
@@ -345,8 +366,8 @@ export default function App() {
             {t(weddingConfig.ui.footer.withLove, lang)}
           </p>
           <p className="font-heading text-xl text-[#FAF6F0]/90 mt-1">
-            {t(weddingConfig.couple.groom.firstName, lang)} &amp;{' '}
-            {t(weddingConfig.couple.bride.firstName, lang)} · {weddingConfig.hero.hashtag}
+            {t(weddingConfig.couple.bride.firstName, lang)} &amp;{' '}
+            {t(weddingConfig.couple.groom.firstName, lang)} · {weddingConfig.hero.hashtag}
           </p>
 
           <p className="font-body text-xs text-[#FAF6F0]/65 mt-2">

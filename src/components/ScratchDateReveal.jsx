@@ -219,7 +219,7 @@ export default function ScratchDateReveal({ config, lang, isUnlocked, onUnlock, 
   };
 
   const calendarPayload = {
-    title: `${t(config.couple.groom.firstName, lang)} & ${t(config.couple.bride.firstName, lang)} — ${t(config.hero.subtitle, lang)}`,
+    title: `${t(config.couple.bride.firstName, lang)} & ${t(config.couple.groom.firstName, lang)} — ${t(config.hero.subtitle, lang)}`,
     description: `${t(config.blessings.hostLine, lang)} — ${t(config.weddingDate.lagnaText, lang)}`,
     location: `${t(config.venue.name, lang)}, ${t(config.venue.address, lang)}`,
     isoStart: config.weddingDate.isoStart,
