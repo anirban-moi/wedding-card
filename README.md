@@ -2,7 +2,7 @@
 
 A modern, royal **Ivory / Cream & Antique Gold** Hindu wedding invitation website built with **React, Vite, Tailwind CSS, and Framer Motion**—featuring full **English & Bengali (`বাংলা`)** bilingual support, scroll-driven storytelling, and tactile interactive reveals. No login, account, or backend is required to share or view it.
 
-Currently customized for **Sukanya Maji (`সুকন্যা মাঝি`) & Tufan De (`তুফান দে`)** · **Monday, 1 March 2027** (`১৭ই ফাল্গুন, ১৪৩৩ বঙ্গাব্দ`) · **Deshbandhu Bhaban, Durgapur**.
+Currently customized for **Sukanya Maji (`সুকন্যা মাজি`) & Tufan De (`তুফান দে`)** · **Monday, 1 March 2027** (`১৬ ফাল্গুন, ১৪৩৩ বঙ্গাব্দ`) · **Deshbandhu Bhaban, Durgapur**.
 
 ---
 

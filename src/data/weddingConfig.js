@@ -55,8 +55,8 @@ export const weddingConfig = {
     },
     bride: {
       firstName: { en: 'Sukanya', bn: 'সুকন্যা' },
-      lastName: { en: 'Maji', bn: 'মাঝি' },
-      fullName: { en: 'Sukanya Maji', bn: 'সুকন্যা মাঝি' },
+      lastName: { en: 'Maji', bn: 'মাজি' },
+      fullName: { en: 'Sukanya Maji', bn: 'সুকন্যা মাজি' },
       role: { en: 'The Bride', bn: 'কনে' },
       photo: '/images/biye/suku3.jpeg',
       photoScale: 1.42,
@@ -64,7 +64,7 @@ export const weddingConfig = {
       relationLabel: { en: 'Daughter of', bn: 'কন্যা' },
       parents: {
         en: 'Mr. Nitya Gopal Maji & Mrs. Chandana Maji',
-        bn: 'শ্রী নিত্য গোপাল মাঝি ও শ্রীমতী চন্দনা মাঝি',
+        bn: 'শ্রী নিত্য গোপাল মাজি ও শ্রীমতী চন্দনা মাজি',
       },
       grandparents: {
         en: '',
@@ -100,8 +100,8 @@ export const weddingConfig = {
       bn: 'শুভ বিবাহ · সন্ধ্যার শুভ লগ্ন',
     },
     bengaliCalendarDate: {
-      en: '17th Falgun, 1433 (West Bengal Panjika)',
-      bn: '১৭ই ফাল্গুন, ১৪৩৩ বঙ্গাব্দ',
+      en: '16th Falgun, 1433 (Bengali Era)',
+      bn: '১৬ ফাল্গুন, ১৪৩৩ বঙ্গাব্দ',
     },
   },
 
@@ -165,7 +165,7 @@ export const weddingConfig = {
     },
     hostLine: {
       en: 'Together with their loving families, the Maji & De households warmly request the pleasure of your gracious presence.',
-      bn: 'উভয় পরিবারের স্নেহ ও আশীর্বাদ নিয়ে মাঝি ও দে পরিবার আপনাদের সপরিবার উপস্থিতি একান্তভাবে কামনা করছে।',
+      bn: 'উভয় পরিবারের স্নেহ ও আশীর্বাদ নিয়ে মাজি ও দে পরিবার আপনাদের সপরিবার উপস্থিতি একান্তভাবে কামনা করছে।',
     },
   },
 
