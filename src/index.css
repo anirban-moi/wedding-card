@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF6F0;
+  --color-ivory-deep: #F3ECE0;
+  --color-marble: #EDE3D3;
+  --color-gold: #B98E36;
+  --color-gold-light: #DFBE6F;
+  --color-gold-pale: #F1E3BC;
+  --color-gold-dark: #8B6720;
+  --color-maroon: #5B232B;
+  --color-maroon-deep: #3E161C;
+  --color-rose-blush: #EBD8D4;
+  --color-rose-muted: #B8878A;
+  --color-haldi: #D99B16;
+  --color-haldi-soft: #FDF3CF;
+
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --font-bn-serif: "Noto Serif Bengali", "Cormorant Garamond", serif;
+  --font-bn-sans: "Hind Siliguri", "Jost", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF6F0;
+    color: #4A262B;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FAF6F0;
+    background-image:
+      radial-gradient(ellipse at 18% 12%, rgba(223, 190, 111, 0.14), transparent 46%),
+      radial-gradient(ellipse at 85% 32%, rgba(235, 216, 212, 0.35), transparent 52%),
+      radial-gradient(ellipse at 50% 80%, rgba(185, 142, 54, 0.08), transparent 55%);
+  }
+
+  /* Language-specific typography helpers */
+  [data-lang="bn"] .font-heading {
+    font-family: var(--font-bn-serif);
+    letter-spacing: 0;
+  }
+
+  [data-lang="en"] .font-heading {
+    font-family: var(--font-serif);
+  }
+
+  [data-lang="bn"] .font-body {
+    font-family: var(--font-bn-sans);
+  }
+
+  [data-lang="en"] .font-body {
+    font-family: var(--font-sans);
+  }
+
+  [data-lang="bn"] .font-accent {
+    font-family: var(--font-bn-serif);
+    font-style: normal;
+    letter-spacing: 0;
+  }
+
+  [data-lang="en"] .font-accent {
+    font-family: var(--font-script);
+  }
+}
+
+/* Subtle architectural jali lattice pattern */
+.bg-jali {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(185, 142, 54, 0.11) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 0% 50%, rgba(185, 142, 54, 0.08) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 100% 50%, rgba(185, 142, 54, 0.08) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 100%, rgba(185, 142, 54, 0.11) 1.5px, transparent 1.5px);
+  background-size: 36px 36px;
+}
+
+/* Subtle marbled gold shimmer surface */
+.bg-gold-foil {
+  background: linear-gradient(
+    135deg,
+    #8B6720 0%,
+    #C59B3B 22%,
+    #F3DC9A 45%,
+    #B98E36 62%,
+    #E9CE84 82%,
+    #9A7325 100%
+  );
+  background-size: 220% 220%;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gold-shimmer {
+  animation: goldShimmer 5.5s ease-in-out infinite;
+}
+
+/* Text gold foil gradient */
+.text-gold-foil {
+  background: linear-gradient(135deg, #8B6720 0%, #C59B3B 35%, #DFBE6F 55%, #9B7424 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scalloped royal palace arch frame */
+.arch-top {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+}
+
+/* 3D card flip helpers */
+.perspective-1600 {
+  perspective: 1600px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Falling petals animation */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(var(--spin, 320deg));
+    opacity: 0;
+  }
+}
+
+.petal-node {
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-node,
+  .animate-gold-shimmer {
+    animation: none !important;
+  }
+}
+
+/* Custom hairline gold scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F3ECE0;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #DFBE6F, #B98E36);
+  border-radius: 999px;
+}
