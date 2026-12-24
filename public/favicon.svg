@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="wax" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#8F323E" />
+      <stop offset="52%" stop-color="#641D26" />
+      <stop offset="100%" stop-color="#3E1218" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6DF9E" />
+      <stop offset="50%" stop-color="#DFBE6F" />
+      <stop offset="100%" stop-color="#B98E36" />
+    </linearGradient>
+  </defs>
+  <!-- Royal crimson wax seal -->
+  <circle cx="32" cy="32" r="30" fill="url(#wax)" />
+  <circle cx="32" cy="32" r="26.5" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.85" />
+  <circle cx="32" cy="32" r="23" fill="none" stroke="url(#gold)" stroke-width="0.9" stroke-opacity="0.45" />
+  <!-- Monogram T & S -->
+  <text
+    x="32"
+    y="38.5"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="18.5"
+    font-weight="600"
+    letter-spacing="0.5"
+    fill="url(#gold)"
+  >T&amp;S</text>
+  <!-- Tiny lotus diamond dot below -->
+  <path d="M32 46 L34.5 48.5 L32 51 L29.5 48.5 Z" fill="#DFBE6F" opacity="0.9" />
+</svg>
