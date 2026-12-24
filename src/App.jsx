@@ -37,6 +37,14 @@ export default function App() {
     document.title = title;
   }, [lang]);
 
+  // Always start reloads from the top (closed curtains phase), never mid-page
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, []);
+
   // Prevent background scrolling while the opening card/doors gate is active
   useEffect(() => {
     document.body.style.overflow = gateOpen ? 'hidden' : '';

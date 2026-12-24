@@ -48,15 +48,43 @@ export default function OpeningGate({ config, lang, onLangChange, onSealUnlocked
       exit={{ opacity: 0, scale: 1.03, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
       aria-label="Wedding invitation opening gate"
     >
-      {/* Translucent warm veil matching the closed silk curtains underneath */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 42%, rgba(250, 246, 240, 0.52) 0%, rgba(235, 224, 205, 0.72) 100%)',
-          backdropFilter: 'blur(3px)',
-        }}
-      />
+      {/* Solid royal pleated ivory-gold curtains behind the flip card — never leaks page content */}
+      <div className="absolute inset-0 pointer-events-none flex" aria-hidden="true">
+        <div
+          className="relative w-1/2 h-full border-r border-[#B98E36]/45"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(90deg, #EFE5D3 0%, #FAF5EC 6%, #E4D4BA 12%, #FCF9F3 18%, #E6D7BE 24%, #F7F0E3 30%)',
+          }}
+        >
+          <div className="absolute inset-0 bg-jali opacity-50 mix-blend-multiply" />
+          <div
+            className="absolute top-0 inset-x-0 h-5 opacity-72"
+            style={{ background: 'linear-gradient(90deg, #8B6720 0%, #DFBE6F 50%, #8B6720 100%)' }}
+          />
+        </div>
+        <div
+          className="relative w-1/2 h-full border-l border-[#B98E36]/45"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(-90deg, #EFE5D3 0%, #FAF5EC 6%, #E4D4BA 12%, #FCF9F3 18%, #E6D7BE 24%, #F7F0E3 30%)',
+          }}
+        >
+          <div className="absolute inset-0 bg-jali opacity-50 mix-blend-multiply" />
+          <div
+            className="absolute top-0 inset-x-0 h-5 opacity-72"
+            style={{ background: 'linear-gradient(90deg, #8B6720 0%, #DFBE6F 50%, #8B6720 100%)' }}
+          />
+        </div>
+        {/* Soft center sunlight sheen so the flip card pops */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 44%, rgba(250, 246, 240, 0.38) 0%, rgba(235, 224, 205, 0.25) 68%, rgba(74, 32, 38, 0.08) 100%)',
+          }}
+        />
+      </div>
 
       {/* Top language switcher inside the gate */}
       <motion.div
