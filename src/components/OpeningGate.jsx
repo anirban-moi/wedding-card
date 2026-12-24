@@ -10,12 +10,13 @@ import { t } from '../utils/helpers';
  *   Stage 1: Tap/Click-to-Flip Card (3D flip)
  *   Stage 2: Wax-Seal Unlock (breaks seal & fades away to hand control to the scroll-driven curtains)
  */
-export default function OpeningGate({ config, lang, onLangChange, onSealUnlocked }) {
+export default function OpeningGate({ config, lang, onLangChange, onSealUnlocked, onFirstInteract }) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [sealBreaking, setSealBreaking] = useState(false);
 
   const handleFlip = (e) => {
     e?.stopPropagation();
+    onFirstInteract?.();
     if (!sealBreaking) {
       setIsFlipped((prev) => !prev);
     }
@@ -23,6 +24,7 @@ export default function OpeningGate({ config, lang, onLangChange, onSealUnlocked
 
   const handleBreakSeal = (e) => {
     e.stopPropagation();
+    onFirstInteract?.();
     if (sealBreaking) return;
     setSealBreaking(true);
     setTimeout(() => {
@@ -121,7 +123,7 @@ export default function OpeningGate({ config, lang, onLangChange, onSealUnlocked
       >
         <div className="perspective-1600">
           <motion.div
-            className="relative w-full h-[535px] sm:h-[585px] preserve-3d cursor-pointer"
+            className="relative w-full h-[500px] sm:h-[585px] preserve-3d cursor-pointer"
             animate={{ rotateY: isFlipped ? 180 : 0 }}
             transition={{ duration: 0.88, ease: [0.22, 1, 0.36, 1] }}
             onClick={!isFlipped ? handleFlip : undefined}
@@ -317,7 +319,7 @@ export default function OpeningGate({ config, lang, onLangChange, onSealUnlocked
                   <button
                     type="button"
                     onClick={handleFlip}
-                    className="font-body text-[11px] uppercase tracking-[0.16em] text-[#8B6720] underline underline-offset-4 hover:text-[#5B232B] cursor-pointer"
+                    className="min-h-[40px] px-4 py-2 font-body text-[11px] uppercase tracking-[0.16em] text-[#8B6720] underline underline-offset-4 hover:text-[#5B232B] cursor-pointer"
                   >
                     {t(config.ui.opening.flipBack, lang)}
                   </button>

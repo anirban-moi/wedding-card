@@ -1,26 +1,67 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { VolumeX } from 'lucide-react';
 import { t } from '../utils/helpers';
 
 /**
  * Fixed bottom-right royal ivory-and-gold background music toggle.
- * Gently starts playback on the user's very first interaction (satisfying
- * browser autoplay rules) and lets guests toggle Play/Pause anytime.
+ * - Mobile-safe autoplay unlock: uses synchronous `click` / `touchend` gestures
+ *   (plus direct imperative `startMusic()` from the opening card flip & wax seal).
+ * - Automatically pauses the instant the browser tab/app goes into the background
+ *   (`visibilitychange`, `pagehide`, `beforeunload`) and resumes only when returning
+ *   if the user had not manually paused it.
  */
-export default function MusicToggle({ config, lang }) {
+const MusicToggle = forwardRef(function MusicToggle({ config, lang }, ref) {
   const audioRef = useRef(null);
-  const autoAttemptedRef = useRef(false);
+  const userPausedRef = useRef(false);
+  const startedOnceRef = useRef(false);
+  const wasPlayingBeforeHideRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
   const music = config.music;
-  if (!music?.enabled || !music?.src) return null;
+  const safeSrc = music?.src ? encodeURI(music.src) : '';
 
-  const safeSrc = encodeURI(music.src);
+  const tryPlay = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio || !music?.enabled || !safeSrc || userPausedRef.current) return false;
+    if (!audio.paused) {
+      startedOnceRef.current = true;
+      setIsPlaying(true);
+      return true;
+    }
+    try {
+      await audio.play();
+      startedOnceRef.current = true;
+      setIsPlaying(true);
+      return true;
+    } catch {
+      setIsPlaying(false);
+      return false;
+    }
+  }, [music?.enabled, safeSrc]);
+
+  // Expose synchronous trigger for OpeningGate button clicks (critical for mobile Safari/Chrome)
+  useImperativeHandle(ref, () => ({
+    startFromGesture: () => {
+      if (!userPausedRef.current && audioRef.current?.paused) {
+        const promise = audioRef.current.play();
+        if (promise !== undefined) {
+          promise
+            .then(() => {
+              startedOnceRef.current = true;
+              setIsPlaying(true);
+            })
+            .catch(() => {
+              setIsPlaying(false);
+            });
+        }
+      }
+    },
+  }));
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || !music?.enabled || !safeSrc) return;
 
     audio.volume = typeof music.volume === 'number' ? music.volume : 0.45;
 
@@ -29,53 +70,90 @@ export default function MusicToggle({ config, lang }) {
     audio.addEventListener('play', handlePlay);
     audio.addEventListener('pause', handlePause);
 
-    // Try starting on the very first click/touch gesture (e.g., flipping the opening card)
-    const startOnFirstGesture = (e) => {
-      if (autoAttemptedRef.current) return;
-      // If user clicked directly on the music button itself, let the button handler own it
-      if (e.target?.closest?.('[data-music-toggle="true"]')) {
-        autoAttemptedRef.current = true;
+    // Retry on real trusted mobile gestures (`click` / `touchend` / `keydown`)
+    // Keep listeners alive until audio actually starts OR user manually pauses!
+    const handleFirstGesture = (e) => {
+      if (userPausedRef.current || startedOnceRef.current) {
+        cleanupGestures();
         return;
       }
-      autoAttemptedRef.current = true;
-      audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {
-          // Autoplay still blocked — guest can tap the toggle button manually
-          setIsPlaying(false);
-        });
-      cleanupListeners();
+      if (e.target?.closest?.('[data-music-toggle="true"]')) {
+        return;
+      }
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            startedOnceRef.current = true;
+            setIsPlaying(true);
+            cleanupGestures();
+          })
+          .catch(() => {
+            // Keep listeners attached so the next tap/click (e.g. wax seal) can unlock audio
+            setIsPlaying(false);
+          });
+      }
     };
 
-    const cleanupListeners = () => {
-      window.removeEventListener('pointerdown', startOnFirstGesture);
-      window.removeEventListener('keydown', startOnFirstGesture);
+    const cleanupGestures = () => {
+      window.removeEventListener('click', handleFirstGesture, true);
+      window.removeEventListener('touchend', handleFirstGesture, true);
+      window.removeEventListener('keydown', handleFirstGesture, true);
     };
 
-    window.addEventListener('pointerdown', startOnFirstGesture, { passive: true });
-    window.addEventListener('keydown', startOnFirstGesture);
+    window.addEventListener('click', handleFirstGesture, true);
+    window.addEventListener('touchend', handleFirstGesture, { capture: true, passive: true });
+    window.addEventListener('keydown', handleFirstGesture, true);
+
+    // Pause immediately when browser/tab is hidden, minimized, locked, or closed!
+    const pauseForBackground = () => {
+      if (!audio.paused) {
+        wasPlayingBeforeHideRef.current = true;
+        audio.pause();
+        setIsPlaying(false);
+      } else {
+        wasPlayingBeforeHideRef.current = false;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        pauseForBackground();
+      } else if (wasPlayingBeforeHideRef.current && !userPausedRef.current) {
+        wasPlayingBeforeHideRef.current = false;
+        tryPlay();
+      }
+    };
+
+    const handlePageHide = () => pauseForBackground();
+    const handleBeforeUnload = () => pauseForBackground();
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', handlePageHide);
+    window.addEventListener('beforeunload', handleBeforeUnload);
 
     return () => {
       audio.removeEventListener('play', handlePlay);
       audio.removeEventListener('pause', handlePause);
-      cleanupListeners();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', handlePageHide);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      cleanupGestures();
     };
-  }, [music.volume]);
+  }, [music?.enabled, music?.volume, safeSrc, tryPlay]);
+
+  if (!music?.enabled || !safeSrc) return null;
 
   const toggleMusic = async () => {
     const audio = audioRef.current;
     if (!audio) return;
-    autoAttemptedRef.current = true;
 
     if (audio.paused) {
-      try {
-        await audio.play();
-        setIsPlaying(true);
-      } catch {
-        setIsPlaying(false);
-      }
+      userPausedRef.current = false;
+      await tryPlay();
     } else {
+      userPausedRef.current = true;
+      wasPlayingBeforeHideRef.current = false;
       audio.pause();
       setIsPlaying(false);
     }
@@ -87,10 +165,9 @@ export default function MusicToggle({ config, lang }) {
 
   return (
     <>
-      <audio ref={audioRef} src={safeSrc} loop preload="auto" />
+      <audio ref={audioRef} src={safeSrc} loop preload="auto" playsInline />
 
-      <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[55]">
-        {/* Soft golden pulse ring while playing */}
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[55]">
         {isPlaying && (
           <motion.span
             className="absolute inset-0 rounded-full border border-[#B98E36]/60 pointer-events-none"
@@ -138,4 +215,6 @@ export default function MusicToggle({ config, lang }) {
       </div>
     </>
   );
-}
+});
+
+export default MusicToggle;

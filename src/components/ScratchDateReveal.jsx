@@ -354,7 +354,7 @@ export default function ScratchDateReveal({ config, lang, isUnlocked, onUnlock, 
                 <button
                   type="button"
                   onClick={triggerUnlock}
-                  className="font-body text-xs text-[#8B6720] underline underline-offset-4 hover:text-[#5B232B] cursor-pointer"
+                  className="min-h-[40px] px-2 py-2 font-body text-xs text-[#8B6720] underline underline-offset-4 hover:text-[#5B232B] cursor-pointer"
                 >
                   {t(config.ui.saveTheDate.skipScratch, lang)}
                 </button>
@@ -368,7 +368,7 @@ export default function ScratchDateReveal({ config, lang, isUnlocked, onUnlock, 
                 <button
                   type="button"
                   onClick={onReset}
-                  className="inline-flex items-center gap-1 font-body text-xs text-[#8B6720] hover:text-[#5B232B] cursor-pointer"
+                  className="min-h-[40px] px-2 py-2 inline-flex items-center gap-1 font-body text-xs text-[#8B6720] hover:text-[#5B232B] cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   {t(config.ui.saveTheDate.reScratch, lang)}
@@ -381,7 +381,7 @@ export default function ScratchDateReveal({ config, lang, isUnlocked, onUnlock, 
         {/* Live Countdown Card — Locked until gold foil is scratched! */}
         <motion.div
           layout
-          className="max-w-2xl mx-auto mt-10 sm:mt-12 rounded-[24px] border border-[#B98E36]/40 bg-[#FCF9F3]/95 p-6 sm:p-8 shadow-[0_18px_48px_rgba(74,32,38,0.09)] text-center"
+          className="max-w-2xl mx-auto mt-10 sm:mt-12 rounded-[24px] border border-[#B98E36]/40 bg-[#FCF9F3]/95 px-3.5 py-6 sm:p-8 shadow-[0_18px_48px_rgba(74,32,38,0.09)] text-center"
         >
           <AnimatePresence mode="wait">
             {!isUnlocked ? (
@@ -404,16 +404,16 @@ export default function ScratchDateReveal({ config, lang, isUnlocked, onUnlock, 
                 </p>
 
                 {/* Blurred placeholder tiles hinting at the ticking clock */}
-                <div className="grid grid-cols-4 gap-2.5 sm:gap-4 mt-6 max-w-md mx-auto opacity-45 select-none">
+                <div className="grid grid-cols-4 gap-2 sm:gap-4 mt-6 max-w-md mx-auto opacity-45 select-none">
                   {['days', 'hours', 'minutes', 'seconds'].map((unit) => (
                     <div
                       key={unit}
-                      className="rounded-2xl border border-[#B98E36]/30 bg-[#FAF6F0] py-3 sm:py-4"
+                      className="min-w-0 rounded-2xl border border-[#B98E36]/30 bg-[#FAF6F0] px-1 py-3 sm:py-4 overflow-hidden"
                     >
                       <span className="block font-heading text-2xl sm:text-3xl font-semibold text-[#8B6720] blur-[2.5px]">
                         00
                       </span>
-                      <span className="block font-body text-[10px] sm:text-xs uppercase tracking-wider text-[#6E494D] mt-1">
+                      <span className="block font-body text-[8.5px] sm:text-xs uppercase tracking-[0.04em] sm:tracking-[0.12em] text-[#6E494D] mt-1 leading-tight whitespace-nowrap">
                         {t(config.ui.saveTheDate.units[unit], lang)}
                       </span>
                     </div>
@@ -436,7 +436,7 @@ export default function ScratchDateReveal({ config, lang, isUnlocked, onUnlock, 
                     {t(config.ui.saveTheDate.weddingBegun, lang)}
                   </p>
                 ) : (
-                  <div className="grid grid-cols-4 gap-2.5 sm:gap-4 mt-5">
+                  <div className="grid grid-cols-4 gap-2 sm:gap-4 mt-5">
                     {[
                       { key: 'days', value: timeLeft.days, pad: 2 },
                       { key: 'hours', value: timeLeft.hours, pad: 2 },
@@ -445,12 +445,12 @@ export default function ScratchDateReveal({ config, lang, isUnlocked, onUnlock, 
                     ].map(({ key, value, pad }) => (
                       <div
                         key={key}
-                        className="rounded-2xl border border-[#B98E36]/45 bg-gradient-to-b from-[#FAF6F0] to-[#F1E6D2] py-3.5 sm:py-5 shadow-sm"
+                        className="min-w-0 rounded-2xl border border-[#B98E36]/45 bg-gradient-to-b from-[#FAF6F0] to-[#F1E6D2] px-1 py-3.5 sm:py-5 shadow-sm overflow-hidden"
                       >
-                        <span className="block font-heading text-3xl sm:text-5xl font-semibold text-[#5B232B] tabular-nums leading-none">
+                        <span className="block font-heading text-2xl sm:text-5xl font-semibold text-[#5B232B] tabular-nums leading-none">
                           {formatDigits(value, lang, pad)}
                         </span>
-                        <span className="block font-body text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#8B6720] mt-2 font-medium">
+                        <span className="block font-body text-[8.5px] sm:text-xs uppercase tracking-[0.04em] sm:tracking-[0.14em] text-[#8B6720] mt-2 font-medium leading-tight whitespace-nowrap">
                           {t(config.ui.saveTheDate.units[key], lang)}
                         </span>
                       </div>

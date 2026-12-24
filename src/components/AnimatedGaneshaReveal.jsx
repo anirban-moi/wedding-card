@@ -8,10 +8,10 @@ import { t } from '../utils/helpers';
  * Zero rectangular/oval photo borders — floats naturally inside the sunlit marble arch.
  */
 export default function AnimatedGaneshaReveal({ progress, config, lang }) {
-  // Visibility & gentle floating rise as curtains part
-  const containerOpacity = useTransform(progress, [0.06, 0.22, 0.54, 0.76], [0, 1, 1, 0]);
-  const containerScale = useTransform(progress, [0.06, 0.42, 0.76], [0.84, 1.02, 1.1]);
-  const containerY = useTransform(progress, [0.06, 0.42, 0.76], [34, 0, -24]);
+  // Sequential crossfade: Ganesha finishes fading out cleanly at 0.62 BEFORE Hero text enters!
+  const containerOpacity = useTransform(progress, [0.06, 0.2, 0.48, 0.62], [0, 1, 1, 0]);
+  const containerScale = useTransform(progress, [0.06, 0.36, 0.62], [0.84, 1.02, 1.08]);
+  const containerY = useTransform(progress, [0.06, 0.36, 0.62], [32, 0, -22]);
 
   // Finish drawing early so Lord Ganesha is fully formed & unmistakable as soon as curtains open
   const drawPath = useTransform(progress, [0.05, 0.26], [0, 1]);

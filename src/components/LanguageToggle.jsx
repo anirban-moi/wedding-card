@@ -7,7 +7,7 @@ export default function LanguageToggle({ lang, onChange, className = '' }) {
     <div
       role="group"
       aria-label="Language switcher"
-      className={`inline-flex items-center rounded-full border border-[#B98E36]/45 bg-[#FAF6F0]/90 backdrop-blur-md p-1 shadow-[0_8px_24px_rgba(74,32,38,0.12)] ${className}`}
+      className={`inline-flex items-center rounded-full border border-[#B98E36]/45 bg-[#FAF6F0]/92 backdrop-blur-md p-0.5 sm:p-1 shadow-[0_6px_20px_rgba(74,32,38,0.12)] ${className}`}
     >
       {[
         { code: 'en', label: 'EN' },
@@ -19,7 +19,7 @@ export default function LanguageToggle({ lang, onChange, className = '' }) {
             key={option.code}
             type="button"
             onClick={() => onChange(option.code)}
-            className={`relative px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+            className={`relative px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-medium transition-colors cursor-pointer ${
               option.code === 'bn' ? 'font-[Hind_Siliguri,sans-serif]' : 'tracking-wider'
             } ${active ? 'text-[#FAF6F0]' : 'text-[#5B232B] hover:text-[#8B6720]'}`}
           >

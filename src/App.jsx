@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { ArrowUp, Heart } from 'lucide-react';
 import { weddingConfig } from './data/weddingConfig';
@@ -23,6 +23,7 @@ export default function App() {
   const [lang, setLang] = useState(weddingConfig.defaultLanguage || 'en');
   const [gateOpen, setGateOpen] = useState(true);
   const [dateUnlocked, setDateUnlocked] = useState(false);
+  const musicRef = useRef(null);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
@@ -71,7 +72,7 @@ export default function App() {
       <PetalField count={14} />
 
       {/* Fixed bottom-right background music Play/Pause button */}
-      <MusicToggle config={weddingConfig} lang={lang} />
+      <MusicToggle ref={musicRef} config={weddingConfig} lang={lang} />
 
       {/* Floating EN | বাংলা toggle once inside the main invitation */}
       {!gateOpen && (
@@ -79,7 +80,7 @@ export default function App() {
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="fixed top-4 right-4 sm:top-5 sm:right-6 z-[45]"
+          className="fixed top-3 right-3 sm:top-5 sm:right-6 z-[45]"
         >
           <LanguageToggle lang={lang} onChange={setLang} />
         </motion.div>
@@ -92,6 +93,7 @@ export default function App() {
             config={weddingConfig}
             lang={lang}
             onLangChange={setLang}
+            onFirstInteract={() => musicRef.current?.startFromGesture()}
             onSealUnlocked={() => {
               window.scrollTo({ top: 0, behavior: 'auto' });
               setGateOpen(false);

@@ -115,9 +115,9 @@ export default function ScrollCurtainHero({
   const rightSkew = useTransform(smoothProgress, [0, 0.42, 0.88], [0, 2.2, 0]);
   const curtainOpacity = useTransform(smoothProgress, [0, 0.84, 0.98], [1, 0.98, 0]);
 
-  // Underlying Hero emerges gracefully after Ganesha's blessing
-  const heroScale = useTransform(smoothProgress, [0.42, 0.92], [0.92, 1]);
-  const heroOpacity = useTransform(smoothProgress, [0.48, 0.82], [0, 1]);
+  // Underlying Hero enters cleanly AFTER Ganesha fades out & curtains clear mobile text width
+  const heroScale = useTransform(smoothProgress, [0.6, 0.92], [0.94, 1]);
+  const heroOpacity = useTransform(smoothProgress, [0.62, 0.86], [0, 1]);
   const heroBgOpacity = useTransform(smoothProgress, [0, 0.4, 0.85], [0.35, 0.75, 1]);
 
   // Initial scroll prompt disappears as user starts scrolling
@@ -176,7 +176,7 @@ export default function ScrollCurtainHero({
             aria-hidden="true"
           />
 
-          <div className="relative z-10 max-w-2xl mx-auto text-center pt-14 sm:pt-20">
+          <div className="relative z-10 max-w-2xl mx-auto text-center pt-20 sm:pt-20">
             <motion.div
               animate={{ y: [0, -4, 0] }}
               transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
@@ -238,7 +238,7 @@ export default function ScrollCurtainHero({
               <button
                 type="button"
                 onClick={() => onScrollToSection('blessings')}
-                className="inline-flex items-center gap-2 font-body text-xs uppercase tracking-[0.22em] text-[#8B6720] hover:text-[#5B232B] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 font-body text-xs uppercase tracking-[0.22em] text-[#8B6720] hover:text-[#5B232B] transition-colors cursor-pointer"
               >
                 <span>{t(config.ui.hero.scrollCue, lang)}</span>
                 <motion.span
@@ -299,7 +299,7 @@ export default function ScrollCurtainHero({
                 <button
                   type="button"
                   onClick={openCurtainsSmoothly}
-                  className="mt-4 rounded-full bg-[#FAF6F0]/90 backdrop-blur-sm border border-[#B98E36]/35 px-4 py-1 font-body text-[11px] uppercase tracking-[0.18em] text-[#6E494D] underline underline-offset-4 hover:text-[#5B232B] hover:border-[#B98E36] shadow-sm cursor-pointer transition-colors"
+                  className="mt-4 min-h-[40px] rounded-full bg-[#FAF6F0]/92 backdrop-blur-sm border border-[#B98E36]/35 px-4 py-2 font-body text-[11px] uppercase tracking-[0.18em] text-[#6E494D] underline underline-offset-4 hover:text-[#5B232B] hover:border-[#B98E36] shadow-sm cursor-pointer transition-colors"
                 >
                   {t(config.ui.opening.tapToOpenCurtains, lang)}
                 </button>

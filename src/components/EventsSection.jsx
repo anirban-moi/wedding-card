@@ -337,7 +337,7 @@ function RoyalScrollCard({
                     <button
                       type="button"
                       onClick={onToggle}
-                      className="mt-2 inline-flex items-center gap-1 font-body text-[11px] uppercase tracking-[0.16em] text-[#8B6720] hover:text-[#5B232B] cursor-pointer"
+                      className="mt-1.5 min-h-[40px] px-4 py-2 inline-flex items-center gap-1 font-body text-[11px] uppercase tracking-[0.16em] text-[#8B6720] hover:text-[#5B232B] cursor-pointer"
                     >
                       <ChevronUp className="w-3.5 h-3.5" />
                       <span>{t(config.ui.events.tapToRollUp, lang)}</span>
